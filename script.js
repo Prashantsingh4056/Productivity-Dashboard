@@ -138,7 +138,8 @@ const fetchCurrentWeather = async (city) => {
     const wind = document.querySelector(".wind");
     const weatherImage = document.querySelectorAll(".weather-image");
 
-    const API_KEY = `ttps://api.weatherapi.com/v1/forecast.json?key=357d075cc65e40f3b25193701262012&q=${city}&days=3&aqi=no&alerts=yes`
+    // Use API Key from https://www.weatherapi.com/
+    const API_KEY = `https://api.weatherapi.com/v1/forecast.json?key=<.......>&q=${city}&days=3&aqi=no&alerts=yes`
 
     const response = await fetch(API_KEY);
 
