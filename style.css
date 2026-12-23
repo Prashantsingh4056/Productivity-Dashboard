@@ -1333,18 +1333,7 @@ input:checked + .slider:before {
 /* ================================================================= */
 
 
-/* ======================== Responsiveness ===================== */@media (max-width: 768px) {
-    .main-content-cards {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "todolist"
-            "daily-planner"
-            "pomodoro"
-            "daily-goals"
-            "motivation"
-            "weather";
-    }
-}
+/* ======================== Responsiveness ===================== */
 
 
 
