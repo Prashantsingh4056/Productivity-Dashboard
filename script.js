@@ -1,3 +1,25 @@
+// ==================== Theme Toggle ====================
+const themeToggle = document.querySelector("#theme-toggle");
+
+const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) {
+        themeToggle.checked = theme === "dark";
+    }
+};
+
+const savedTheme = localStorage.getItem("theme") || "dark";
+applyTheme(savedTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("change", () => {
+        const nextTheme = themeToggle.checked ? "dark" : "light";
+        localStorage.setItem("theme", nextTheme);
+        applyTheme(nextTheme);
+    });
+}
+// ==========================================================================
+
 const dashbaord = document.querySelector(".main-content-cards")
 const todoTab = document.querySelector(".todo-tab")
 const plannerTab = document.querySelector(".planner-tab")
@@ -105,6 +127,8 @@ keepActiveTab();
 
 // =============== Weather API function Call ======================== 
 
+const cityInput = document.querySelector(".city-input");
+
 const fetchCurrentWeather = async (city) => {
 
     const temperature = document.querySelectorAll(".temperature, .weather-temp");
@@ -135,11 +159,78 @@ const fetchCurrentWeather = async (city) => {
 
 }
 
-// fetchCurrentWeather("london");
+fetchCurrentWeather("kanpur");
+
+cityInput.addEventListener("keydown", (e) => {
+
+    if(e.key === 'Enter'){
+
+        const city = cityInput.value.trim();
+
+        if(!city) return;    
+
+        fetchCurrentWeather(city);  
+        
+        cityInput.value = "";
+    }
+})
 
 // ================================================================
 
 
+// ====================== Dynamic Background Implementation =======================
+// this function will change the background image based on the time of day from random 3-4 images of that time 
+
+const backgrounds = {
+    morning: [
+        "morning_background_1",
+        "morning_background_2",
+        "morning_background_3",
+    ],
+    afternoon: [
+        "afternoon_background_1",
+        "afternoon_background_2",
+        "afternoon_background_3",
+    ],
+    evening: [
+        "evening_background_1",
+        "evening_background_2",
+        "evening_background_3",
+        "evening_background_4"
+    ],night: [
+        "night_background_1",
+        "night_background_2",
+        "night_background_3",
+    ],
+}
+
+const dynamicBackground = () => {
+
+    const hour = new Date().getHours();
+    let timeOfDay = "morning";
+
+    if(hour >= 5 && hour < 12){
+        timeOfDay = "morning"
+    } else if (hour >= 12 && hour < 17){
+        timeOfDay = "afternoon"
+    } else if (hour >= 17 && hour < 19){
+        timeOfDay = "evening"
+    } else {
+        timeOfDay = "night"
+    }
+
+    const randomBackgroundIndex = Math.floor(Math.random() * backgrounds[timeOfDay].length);
+    const background = backgrounds[timeOfDay][randomBackgroundIndex];
+
+    document.body.style.backgroundImage = `url(./assets/backgrounds/${background}.jpg)`
+
+    console.log(background);
+    
+}
+
+dynamicBackground();
+
+// ================================================================================
 
 
 // ====================== Live Clock Function ========================
@@ -258,7 +349,7 @@ const showTasks = () => {
         const taskAtDashboard = `
         <div class="task">
                                 <div class="task-data">
-                                    ${elem.status === "pending" ? "<i class='fa-regular fa-circle' style='color: #f23005;'></i>" : "<i class='fa-solid fa-check' style='color: #54ed13';></i>"}
+                                    ${elem.status === "pending" ? "<i class='fa-regular fa-circle status-icon-pending'></i>" : "<i class='fa-solid fa-check status-icon-done'></i>"}
                                     <h3 class="task-title">${elem.title}</h3>
                                 </div>
                                 <div class="task-status ${elem.status === "pending" ? "task-pending" : "task-done"}">
@@ -775,7 +866,7 @@ const showGoals = () => {
 
         const goalDashboard = `
         <div class="daily-goal">
-                                    ${elem.completed ? '<i class="fa-solid fa-check" style="color: #54ed13;"></i>' : '<i class="fa-regular fa-circle" style="color: #f23005;"></i>'}
+                                    ${elem.completed ? '<i class="fa-solid fa-check status-icon-done"></i>' : '<i class="fa-regular fa-circle status-icon-pending"></i>'}
                                     <div class="goal-title">
                                         ${elem.text}
                                     </div>

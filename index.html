@@ -24,7 +24,7 @@
 
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="violet"
-                        stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
                         class="lucide lucide-zap preview-icon">
                         <path
                             d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
@@ -100,9 +100,9 @@
                     <hr>
 
                     <div class="nav-items settings-tab">
-                        <h2>Dark Mode</h2>
+                        <h2>Switch Mode</h2>
                         <label class="switch">
-                            <input type="checkbox">
+                            <input id="theme-toggle" type="checkbox">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -113,8 +113,8 @@
         <div class="main-content">
             <div class="main-heading">
                 <div class="greetings">
-                    <h1>Good Morning, 👋</h1>
-                    <p>Stay focused. Achieve more</p>
+                    <h1>Plan. Focus. Achieve. 🚀</h1>
+                    <p>Your productivity journey starts here.</p>
                 </div>
 
                 <div class="right">
@@ -385,11 +385,15 @@
                         </div>
                     </div>
                     <div class="weather-card content-card">
-                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        <div class="weather-header">
+                            <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-cloud preview-icon">
                                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
                             </svg> Weather</h1>
+
+                            <input type="text" class="city-input" placeholder="Enter City">
+                        </div>
                         <div class="weather-details">
                             <div class="weather-detail">
                                 <div class="weather-location">Lucknow</div>
