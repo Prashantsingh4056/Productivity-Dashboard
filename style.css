@@ -1,0 +1,1352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Urbanist';
+}
+
+:root {
+
+    /* Font Family */
+    --font-primary: 'Urbanist', 'sans-serif'
+
+        /* task status */
+        --pending-status: orange;
+
+    /* Font Size */
+    --fs-xs: 1.1rem;
+    --fs-sm: 1.3rem;
+    /* 13px */
+    --fs-base: 1.5rem;
+    /* 15px */
+    --fs-md: 1.6rem;
+    /* 16px */
+    --fs-lg: 1.8rem;
+    /* 18px  */
+    --fs-xl: 2.0rem;
+    /* 20px  */
+    --fs-2xl: 2.4rem;
+    /* 24px  */
+    --fs-3xl: 3.2rem;
+    /* 32px  */
+    --fs-4xl: 4.0rem;
+    /* 40px  */
+
+    /* Font Weights */
+    --f-normal: 400;
+    --f-medium: 500;
+    --f-semibold: 600;
+    --f-bold: 700;
+
+    /* Text colors */
+    --color-primary: #8547F5;
+    --color-primary-light: #A45AFF;
+    --color-primary-dark: #6534D9;
+
+    --color-secondary: #35446E;
+
+    --color-success: #55D69E;
+    --color-danger: #FF6384;
+    --color-warning: #FFC857;
+
+    /* Backgrounds */
+    --bg-sidebar: rgba(15, 20, 43, 0.78);
+    --bg-card: rgba(25, 31, 65, 0.55);
+    --bg-card-hover: rgba(44, 48, 91, 0.72);
+    --bg-input: rgba(20, 24, 49, 0.65);
+    --bg-button: rgba(133, 71, 245, 0.95);
+    --bg-glass-light: rgba(255, 255, 255, 0.10);
+
+    /* borders */
+    --border-glass: 1px solid rgba(255, 255, 255, 0.25);
+    --border-light: 1px solid rgba(255, 255, 255, 0.15);
+    --border-active: 1px solid rgba(166, 107, 255, 0.8);
+
+    /* border radius */
+    --radius-sm: 0.8rem;
+    --radius-md: 1.2rem;
+    --radius-lg: 1.8rem;
+    --radius-xl: 2.2rem;
+
+    /* spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 3rem;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+    background-image: url('./assets/Background_Image.jpeg');    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+
+
+.container {
+    display: grid;
+    grid-template-columns: 0.15fr 0.85fr;
+    height: 100%;
+}
+
+.left-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 7px 5px;
+    min-height: 100vh;
+}
+
+.top-heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.navigation-bar {
+    background-color: var(--bg-sidebar);
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    border-left: 1px solid white;
+    border-top: 1px solid white;
+    height: calc(100vh - 30px);
+    min-height: 60rem;
+}
+
+.main-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 7px 5px;
+    min-height: 100vh;
+}
+
+h1 {
+    color: white;
+    font-size: var(--fs-2xl);
+    text-align: center;
+}
+
+span {
+    color: rgb(73, 73, 216);
+}
+
+.nav-items {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1rem;
+    color: white;
+    gap: 1rem;
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.section-tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1px;
+    cursor: pointer;
+}
+
+.section-settings {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.mode-switch {
+    color: white;
+}
+
+.display-tab {
+    width: 100%;
+}
+
+
+.switch {
+  display: block;
+  --width-of-switch: 3.5em;
+  --height-of-switch: 2em;
+  /* size of sliding icon -- sun and moon */
+  --size-of-icon: 1.4em;
+  /* it is like a inline-padding of switch */
+  --slider-offset: 0.3em;
+  position: relative;
+  width: var(--width-of-switch);
+  height: var(--height-of-switch);
+}
+
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f4f4f5;
+  transition: .4s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: var(--size-of-icon,1.4em);
+  width: var(--size-of-icon,1.4em);
+  border-radius: 20px;
+  left: var(--slider-offset,0.3em);
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(40deg,#ff0080,#ff8c00 70%);
+  ;
+ transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #303136;
+}
+
+input:checked + .slider:before {
+  left: calc(100% - (var(--size-of-icon,1.4em) + var(--slider-offset,0.3em)));
+  background: #303136;
+  /* change the value of second inset in box-shadow to change the angle and direction of the moon  */
+  box-shadow: inset -3px -2px 5px -2px #8983f7, inset -10px -4px 0 0 #a3dafb;
+}
+
+
+.settings-tab{
+    display: flex;
+    justify-content: space-between;
+
+}
+/* ======================== Main Dashboard Content =============================== */
+
+.main-content-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 0.5fr 0.3fr;
+    grid-template-areas:
+        "todolist daily-planner pomodoro"
+        "daily-goals motivation weather";
+    gap: 1.5rem;
+    width: 100%;
+    padding: 10px 20px;
+
+    align-content: stretch;
+}
+
+.content-card {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 10px 15px;
+    color: rgb(248, 241, 241);
+    border: 1px solid rgba(255, 255, 255, 0.377);
+    backdrop-filter: blur(2px);
+
+    & h1 {
+        text-align: start;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+.todolist {
+    grid-area: todolist;
+}
+
+.daily-planner {
+    grid-area: daily-planner;
+}
+
+.pomodoro {
+    grid-area: pomodoro;
+}
+
+.daily-goals {
+    grid-area: daily-goals;
+}
+
+.motivation {
+    grid-area: motivation;
+}
+
+.weather {
+    grid-area: weather;
+}
+
+
+.main-heading {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 2px 2rem;
+    align-items: center;
+    margin-bottom: 15px;
+
+    & .greetings p {
+        color: rgb(200, 203, 204);
+        font-size: 1.5rem;
+        margin-top: 5px;
+    }
+
+    & .greetings h1 {
+        color: antiquewhite;
+        font-size: var(--fs-3xl);
+    }
+}
+
+.right {
+    display: flex;
+    gap: 20px;
+
+    & .date-and-time {
+        /* background-color: rgba(20, 65, 186, 0.438); */
+        padding: 10px 15px;
+        border-radius: 15px;
+        color: antiquewhite;
+        font-size: 1.2rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(250, 235, 215, 0.377);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        & .date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        & .time {
+            font-size: 3.5rem;
+            font-weight: 500;
+
+            & span {
+                font-size: 2.5rem;
+                color: antiquewhite;
+            }
+        }
+    }
+
+    & .weather {
+
+        padding: 10px 15px;
+        border-radius: 15px;
+        color: antiquewhite;
+        font-size: 1.2rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(250, 235, 215, 0.377);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+
+
+        & .temperature-details {
+            font-size: 2.5rem;
+            font-weight: 500;
+
+
+            & h3 {
+                display: flex;
+                gap: 5px;
+                font-size: 1.2rem;
+            }
+
+        }
+    }
+}
+
+/* ================= Styling Each section =============== */
+
+.todolist {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    & .top-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        & .total-tasks {
+            border-radius: var(--radius-lg);
+            font-size: var(--fs-sm);
+            padding: 1px 5px;
+            color: var(--color-primary-light);
+            border: 1px solid var(--color-primary-light);
+        }
+    }
+
+
+    & .todo-tasks {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 17rem;
+        /* border: 2px solid red; */
+        overflow: auto;
+
+        & .task {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background-color: var(--bg-card);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        & .task-data {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        & .task-status {
+            display: flex;
+            align-items: center;
+            border-radius: var(--radius-xl);
+            padding: 3px 10px;
+            font-size: var(--fs-xs);
+        }
+
+        & .task-title {
+            font-size: 1.3rem;
+        }
+    }
+
+    & .task-status-info {
+
+        border-top: var(--border-light);
+        padding-top: 5px;
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+
+        & .completed-tasks {
+
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            font-size: var(--fs-sm);
+
+            & .pending {
+                color: var(--color-primary);
+            }
+
+            & .completed {
+                color: var(--color-success);
+            }
+        }
+
+        & .view-all-tasks {
+            display: flex;
+            color: antiquewhite;
+            background-color: #7f16ff;
+            border: none;
+            border-radius: var(--radius-md);
+            justify-content: center;
+            align-items: center;
+            padding: 5px 10px;
+            gap: 5px;
+            cursor: pointer;
+        }
+    }
+}
+
+
+.daily-planner {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    & .planner-task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 17rem;
+        overflow: auto;
+    }
+
+    & .planner-task {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    & .planner-time {
+        font-size: 1.5rem;
+        white-space: nowrap;
+    }
+
+    & .planner-task-activity {
+        font-size: 1.5rem;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding: 10px 10px;
+        width: 100%;
+        border-radius: 15px;
+    }
+
+}
+
+.pomodoro-section {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .pomodoro-timer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .outer-circle {
+        width: 15rem;
+        height: 15rem;
+        background-color: rgb(116, 17, 245);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .inner-circle {
+        width: 13rem;
+        height: 13rem;
+        background-color: rgb(12, 12, 44);;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .pomodoro-time {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        
+        & h1{
+            font-size: var(--fs-2xl);
+        }
+
+        & p{
+            font-size: var(--fs-md);
+        }
+    }
+
+    .timer-controls {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .timer-controls button {
+        padding: 0.8rem 1.5rem;
+        border-radius: 15px;
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        color: antiquewhite;
+    }
+
+    .start-timer {
+        background-color: rgb(86, 77, 218);
+    }
+
+    .reset-timer {
+        background-color: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(5px);
+    }
+}
+
+
+.daily-goals {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .daily-goals-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        max-height: 14rem;
+        overflow: auto;
+    }
+
+    .goal-title {
+        font-size: 1.3rem;
+    }
+
+    .daily-goal {
+        display: flex;
+        gap: 10px;
+        background-color: var(--bg-card);
+        padding: 5px 10px;
+        border-radius: var(--radius-sm);
+
+    }
+
+    .progress-bar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.6rem;
+        align-items: self-end;
+        gap: 2rem;
+        align-items: center;
+
+
+        & .progress-text{
+            white-space: nowrap;
+        }
+
+        & div:nth-child(2){
+
+            background-color: var(--bg-input);
+            width: 100%;
+            height: 1rem;
+            border-radius: var(--radius-md);
+            
+            & div{
+                
+                width: 0%;
+                height: 1rem;
+                border-radius: var(--radius-md);
+                background: linear-gradient(to right, #370874, rgb(255, 1, 255));
+            }
+        }
+    }
+
+    .goals-data {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: calc(100% - 10px);
+        
+    }
+}
+
+
+.motivation {
+
+    .daily-quote {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+    .quote {
+        font-size: 1.8rem;
+        font-style: italic;
+    }
+
+    .quote-author {
+        font-size: 1.5rem;
+        display: flex;
+        justify-content: start;
+        width: 100%;
+    }
+}
+
+.weather-card {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+
+    & .weather-details {
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+    }
+
+    & .weather-location {
+        font-size: 2rem;
+    }
+
+    & .weather-temp {
+        font-size: 4rem;
+    }
+
+    & .weather-condition {
+        font-size: 2.2rem;
+    }
+
+    & .wind-and-humidity {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+    }
+
+    & .humidity-details,
+    .wind-details {
+        display: flex;
+        gap: 1.2rem;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--fs-sm);
+    }
+
+    & .humidity-details {
+        border-right: 1px solid rgba(151, 151, 151, 0.644);
+    }
+}
+
+/* ================================================================================ */
+
+
+/* ================== Todolist Tab ====================== */
+.tab-left-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.tab-right-heading {
+    display: flex;
+    padding: 10px 15px;
+    border-radius: 2rem;
+    color: violet;
+    font-size: 1.2rem;
+}
+
+.section-tab {
+
+    background-color: var(--bg-input);
+    width: 100%;
+    padding: 10px 30px;
+    height: calc(100vh - 200px);
+    border-radius: 20px;
+    border: 1px solid rgba(180, 180, 180, 0.623);
+}
+
+.tab-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.todo-tab {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+
+    & .task-input {
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    & .task-input input {
+        border: none;
+        width: 100%;
+        background-color: var(--bg-input);
+        padding: 15px 10px;
+        border-radius: 15px;
+        outline: none;
+        color: white;
+        font-size: var(--fs-md);
+    }
+
+    & .tab-right-heading {
+        border: 1px solid violet;
+        font-size: var(--fs-sm);
+    }
+
+    & .add-task {
+        padding: 15px 30px;
+        border-radius: 15px;
+        border: none;
+        background: linear-gradient(30deg, #7E42FF 0%, #aa07eb 100%);
+        color: antiquewhite;
+        font-size: var(--fs-md);
+        cursor: pointer;
+    }
+
+    & .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow: auto;
+
+        & .task {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: antiquewhite;
+            border: var(--border-light);
+            padding: 10px 10px;
+            border-radius: 15px;
+            background-color: var(--bg-input);
+
+            & .left-part {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                width: 90%;
+                cursor: pointer;
+                padding: 0px 15px;
+
+                & p {
+                    font-size: var(--fs-xl);
+                }
+            }
+
+            & .right-part {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                justify-content: space-between;
+
+                & input {
+                    background-color: var(--bg-input);
+                    border: none;
+                    padding: 5px 20px;
+                    border-radius: var(--radius-md);
+                    border: 1px solid rgb(185, 185, 185);
+                    outline: none;
+                    color: antiquewhite;
+                }
+
+
+                & svg {
+                    cursor: pointer;
+                }
+
+                & .task-status {
+                    font-size: var(--fs-md);
+                    padding: 5px 10px;
+                    border-radius: var(--radius-xl);
+                }
+            }
+        }
+    }
+}
+
+/* =========================================================== */
+
+/* ==================== Planner Tab ======================== */
+
+.planner-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .planner-task-input{
+        background-color: #14141452;
+        border-radius: 15px;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        & .time-input{
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            font-size: var(--fs-md);
+
+            & select{
+                padding: 5px 20px;
+                color: antiquewhite;
+                border: none;
+                background-color: var(--bg-input);
+                border-radius: 10px;
+                outline: none;
+            }
+        }
+
+        & .planner-activity{
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            font-size: var(--fs-md);
+            background-color: #14141452;
+            padding: 5px 20px;
+            border-radius: 15px;
+            color: white;
+
+            & input{
+                border: none;
+                padding: 5px 5px;
+                border-radius: 10px;
+                outline: none;
+                color: antiquewhite;
+                background-color: transparent;
+                font-size: var(--fs-md);
+            }
+        }
+
+        & .add-activity button{
+            padding: 5px 20px;
+            border-radius: 10px;
+            border: none;
+            background-color: #7E42FF;
+            color: antiquewhite;
+            font-size: var(--fs-md);
+            cursor: pointer;
+        }
+
+    }
+
+
+    & .planner-tasks {
+        display: flex;
+        flex-direction: column;
+        color: antiquewhite;
+        overflow: auto;
+
+        & .planner-task {
+            display: flex;
+            align-items: center;
+            /* border: 2px solid red; */
+
+            & .task-time {
+
+                font-size: var(--fs-md);
+                padding: 10px 30px;
+                white-space: nowrap;
+            }
+
+            & .route {
+                height: 100%;
+                width: 3px;
+                background-color: var(--color-primary-dark);
+                position: relative;
+            }
+
+            & .route::after {
+                content: "";
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                background-color: var(--color-primary-dark);
+                top: 0;
+                left: -250%;
+                border-radius: 50%;
+            }
+
+            & .task-title {
+                padding: 10px 20px;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+
+                & i{
+                    cursor: pointer;
+                }
+            }
+
+            & .task-title div {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                font-size: var(--fs-xl);
+                padding: 10px 20px;
+                background-color: var(--bg-input);
+                border-radius: var(--radius-sm); 
+
+                & h1{
+                    width: 100%;
+                    text-align: left;
+                    font-weight: 300;
+                    font-size: var(--fs-xl);
+                }
+            }
+
+            & .task-options{
+                display: flex;
+            }
+        }
+    }
+
+    & .activities {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & div{
+            padding: 8px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-primary-light);
+            color: var(--color-primary-light);
+            font-size: var(--fs-lg);
+        }
+    }
+}
+
+/* =============================================================== */
+
+/* ============================ Pomodoro Tab ============================ */
+
+.pomodoro-tab {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+
+    & .pomodoro-timer-and-controls {
+
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 1fr;
+
+
+        & .pomodoro-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & .outer-circle {
+                width: 25rem;
+                height: 25rem;
+                background-color: rgb(116, 17, 245);
+                background: conic-gradient(rgb(116, 17, 245) 0% 100%,
+                        transparent 100% 100%);
+                
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            & .inner-circle {
+                color: antiquewhite;
+                width: 22rem;
+                height: 22rem;
+                background: rgb(12, 12, 44);
+                border-radius: 50%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+                & h1 {
+                    font-size: var(--fs-4xl);
+                }
+
+                & p {
+                    font-size: var(--fs-xl);
+                }
+            }
+        }
+
+        & .timer-controls {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+
+
+            & button {
+                background-color: var(--color-primary);
+                border: none;
+                color: antiquewhite;
+                padding: 15px 40px;
+                border-radius: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+                font-size: var(--fs-xl);
+                background: linear-gradient(30deg, #7E42FF 0%, #5914b3 100%);
+                cursor: pointer;
+            }
+
+            & .reset-btn {
+                background: none;
+                background-color: rgba(58, 49, 49, 0.555);
+                border: var(--border-glass);
+            }
+        }
+
+    }
+
+    & .timer-options {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        padding: 10px 0px;
+
+        & button {
+            color: antiquewhite;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: var(--fs-lg);
+            cursor: pointer;
+            border: var(--border-light);
+        }
+
+    }
+
+    & .timer-options :nth-child(1) {
+        background-color: var(--bg-card);
+    }
+
+    & .timer-options :nth-child(2) {
+        background-color: var(--bg-card);
+    }
+
+    & .timer-options :nth-child(3) {
+        background-color: var(--bg-card);
+    }
+}
+
+/* ============================================================================= */
+
+/* ================ Daily Goals Tab =========================== */
+
+.goals-tab {
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    & .tab-right-heading {
+
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        align-items: center;
+
+
+        & .goal-status {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            & p {
+                font-size: var(--fs-md);
+                color: antiquewhite;
+            }
+
+            & button {
+
+                background: linear-gradient(30deg, #7E42FF 0%, #aa07eb 100%);
+                border: none;
+                padding: 8px 20px;
+                border-radius: 15px;
+                color: antiquewhite;
+                font-size: var(--fs-md);
+                cursor: pointer;
+            }
+
+            & div{
+                width: 100%;
+                background-color: #0e0d0f70;
+                height: 1rem;
+                border-radius: 1rem;
+            }
+
+            & .progress-bar{
+
+                width: 0%;
+                background: linear-gradient(to right, #370874, rgb(255, 1, 255));
+                height: 1rem;
+                border-radius: 1rem;
+            }
+        }
+    }
+
+    & .tab-middle-input div{
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        font-size: var(--fs-md);
+        color: antiquewhite;
+        background-color: var(--bg-input);
+        padding: 10px 20px;
+        border-radius: 10px;
+
+        & input{
+            background-color: transparent;
+            border: none;
+            outline: none;
+            color: antiquewhite;
+            font-size: var(--fs-md);
+        }
+    }
+
+    & .daily-goals-list {
+
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow: auto;
+
+        & .daily-goal {
+            color: antiquewhite;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: var(--border-glass);
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            cursor: pointer;
+
+            & div {
+                display: flex;
+                justify-content: space-between;
+                gap: 1.5rem;
+            }
+
+            & h2 {
+                font-size: var(--fs-md);
+            }
+
+            & i{
+                font-size: var(--fs-lg);
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+/* ====================================================== */
+
+.hidden {
+    display: none;
+}
+
+.active-tab {
+    background: linear-gradient(30deg, #7E42FF 0%, #aa07eb 100%);
+}
+
+.line-through {
+    text-decoration: line-through;
+}
+
+.task-done {
+    color: rgb(58, 240, 58);
+    border: 1px solid rgb(58, 240, 58);
+}
+
+.task-pending {
+    color: rgb(204, 72, 72);
+    border: 1px solid rgb(204, 72, 72);
+}
+
+
+
+/* ======================= Scrollbar styling ======================*/
+
+/* 1. Chrome, Edge, Safari (All scrollbars across the app) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px; /* For horizontal scrollbars */
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 17, 26, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6 0%, #6366f1 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a78bfa 0%, #818cf8 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent; /* Removes white square where vertical & horizontal bars meet */
+}
+
+/* 2. Firefox Fallback (Applies only to browsers that don't support ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #7c3aed rgba(15, 17, 26, 0.35);
+  }
+}
+
+
+/* ================================================================= */
+
+
+/* ======================== Responsiveness ===================== */@media (max-width: 768px) {
+    .main-content-cards {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "todolist"
+            "daily-planner"
+            "pomodoro"
+            "daily-goals"
+            "motivation"
+            "weather";
+    }
+}
+
+
+
+
+/* ============================================================= */

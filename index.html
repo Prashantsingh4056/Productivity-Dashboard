@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="left-column">
+            <div class="navigation-bar">
+                <div class="top-heading">
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="violet"
+                        stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-zap preview-icon">
+                        <path
+                            d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+                    </svg>
+                    <h1>Productivity <span>Dashboard</span></h1>
+                </div>
+
+                <div class="section-tabs">
+                    <div class="nav-items home active-tab" data-target="home">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-house preview-icon">
+                            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                            <path
+                                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        </svg>
+                        <h2>Home</h2>
+                    </div>
+                    <div class="nav-items todo" data-target="todo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-square-check preview-icon">
+                            <rect width="18" height="18" x="3" y="3" rx="2" />
+                            <path d="m16 9-5.5 5.5L8 12" />
+                        </svg>
+                        <h2>Todo</h2>
+                    </div>
+                    <div class="nav-items planner" data-target="planner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-calendar-days preview-icon">
+                            <path d="M8 2v3" />
+                            <path d="M16 2v3" />
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18" />
+                            <path d="M8 13h.01" />
+                            <path d="M12 13h.01" />
+                            <path d="M16 13h.01" />
+                            <path d="M8 17h.01" />
+                            <path d="M12 17h.01" />
+                            <path d="M16 17h.01" />
+                        </svg>
+                        <h2>Planner</h2>
+                    </div>
+                    <div class="nav-items pomodoro" data-target="pomodoro">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-alarm-clock preview-icon">
+                            <circle cx="12" cy="13" r="8" />
+                            <path d="M12 9v4l2 2" />
+                            <path d="M5 3 2 6" />
+                            <path d="m22 6-3-3" />
+                            <path d="M6.38 18.7 4 21" />
+                            <path d="M17.64 18.67 20 21" />
+                        </svg>
+                        <h2>Pomodoro</h2>
+                    </div>
+                    <div class="nav-items goals" data-target="goals">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-goal preview-icon">
+                            <path d="M12 13V2l8 4-8 4" />
+                            <path d="M20.561 10.222a9 9 0 1 1-12.55-5.29" />
+                            <path d="M8.002 9.997a5 5 0 1 0 8.9 2.02" />
+                        </svg>
+                        <h2>Goals</h2>
+                    </div>
+
+                </div>
+
+                <div class="section-settings">
+
+                    <hr>
+
+                    <div class="nav-items settings-tab">
+                        <h2>Dark Mode</h2>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="main-heading">
+                <div class="greetings">
+                    <h1>Good Morning, 👋</h1>
+                    <p>Stay focused. Achieve more</p>
+                </div>
+
+                <div class="right">
+
+                    <div class="date-and-time">
+
+                        <div class="date">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon">
+                                <path d="M8 2v3" />
+                                <path d="M16 2v3" />
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18" />
+                                <path d="M8 13h.01" />
+                                <path d="M12 13h.01" />
+                                <path d="M16 13h.01" />
+                                <path d="M8 17h.01" />
+                                <path d="M12 17h.01" />
+                                <path d="M16 17h.01" />
+                            </svg>
+                            <div class="date-string"></div>
+                        </div>
+                        <br>
+                        <div class="time">
+                        </div>
+                    </div>
+
+                    <div class="weather">
+                        <div class="weather-icon">
+                            <img class="weather-image" src="./assets/weather-icon.png" width="50px" alt="">
+                        </div>
+
+                        <div class="temperature-details">
+                            <div class="temperature">24 <sup>o</sup>C</div>
+                            <h3 class="temperature-text">Partly Cloudy</h3>
+                            <h3> <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-map-pin preview-icon">
+                                    <path
+                                        d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                <div class="temperature-location">
+                                    Lucknow
+                                </div>
+                            </h3>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="display-tab">
+
+                <div class="main-content-cards">
+                    <div class="todolist content-card">
+                        <div class="top-section">
+
+                            <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-circle-check preview-icon">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m16 9-5.5 5.5L8 12" />
+                                </svg> Todo List</h1>
+
+                            
+                        </div>
+
+
+                        <div class="todo-tasks">
+                            <div class="task">
+                                <div class="task-data">
+                                    <i class="fa-regular fa-circle"></i>
+                                    <h3 class="task-title">Study for DSA</h3>
+                                </div>
+                                <div class="task-status">
+                                    Pending
+                                </div>
+                            </div>
+                            <div class="task">
+                                <div class="task-data">
+                                   <i class="fa-solid fa-check"></i>
+                                    <h3 class="task-title">Complete Project Report</h3>
+                                </div>
+                                <div class="task-status">
+                                    Done
+                                </div>
+                            </div>
+                            <div class="task">
+                                <div class="task-data">
+                                    <i class="fa-solid fa-check"></i>
+                                    <h3 class="task-title">Read system design docs</h3>
+                                </div>
+                                <div class="task-status">
+                                    Done
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-status-info">
+                            <div class="completed-tasks">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-clipboard-list preview-icon">
+                                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                                    <path
+                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                    <path d="M12 11h4" />
+                                    <path d="M12 16h4" />
+                                    <path d="M8 11h.01" />
+                                    <path d="M8 16h.01" />
+                                </svg>
+                                <div class="pending">
+                                    <!-- 2 Pending ● -->
+                                </div>
+                                <div class="completed">
+                                    <!-- 1 Completed -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="daily-planner content-card">
+                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon">
+                                <path d="M8 2v3" />
+                                <path d="M16 2v3" />
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18" />
+                                <path d="M8 13h.01" />
+                                <path d="M12 13h.01" />
+                                <path d="M16 13h.01" />
+                                <path d="M8 17h.01" />
+                                <path d="M12 17h.01" />
+                                <path d="M16 17h.01" />
+                            </svg> Daily Planner</h1>
+
+                        <div class="planner-task-list">
+                            <div class="planner-task">
+                                <div class="planner-time">07:00 </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-line-dot-top-vertical preview-icon">
+                                    <path d="M12 9v12" />
+                                    <circle cx="12" cy="6" r="3" />
+                                </svg>
+                                <div class="planner-task-activity">
+                                    Exercise / Morning Walk
+                                </div>
+                            </div>
+                            <div class="planner-task">
+                                <div class="planner-time">03:00 </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-line-dot-top-vertical preview-icon">
+                                    <path d="M12 9v12" />
+                                    <circle cx="12" cy="6" r="3" />
+                                </svg>
+                                <div class="planner-task-activity">
+                                    DSA Practice
+                                </div>
+                            </div>
+                            <div class="planner-task">
+                                <div class="planner-time">07:00 </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-line-dot-top-vertical preview-icon">
+                                    <path d="M12 9v12" />
+                                    <circle cx="12" cy="6" r="3" />
+                                </svg>
+                                <div class="planner-task-activity">
+                                    Development Projects
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pomodoro-section content-card">
+                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-alarm-clock preview-icon">
+                                <circle cx="12" cy="13" r="8" />
+                                <path d="M12 9v4l2 2" />
+                                <path d="M5 3 2 6" />
+                                <path d="m22 6-3-3" />
+                                <path d="M6.38 18.7 4 21" />
+                                <path d="M17.64 18.67 20 21" />
+                            </svg> Pomodoro Timer</h1>
+                        <div class="pomodoro-timer">
+                            <div class="outer-circle">
+                                <div class="inner-circle">
+                                    <div class="pomodoro-time">
+                                        <h1 class="timer-value">25 : 00</h1>
+                                        <p class="timer-text">Focus Session</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timer-controls">
+                            <button class="start-timer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-play preview-icon">
+                                    <path
+                                        d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                                </svg> Start
+                            </button>
+                            <button class="reset-timer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-timer-reset preview-icon">
+                                    <path d="M10 2h4" />
+                                    <path d="M12 14v-4" />
+                                    <path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6" />
+                                    <path d="M9 17H4v5" />
+                                </svg> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="daily-goals content-card">
+                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-trophy preview-icon">
+                                <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+                                <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+                                <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+                                <path d="M4 22h16" />
+                                <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+                                <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+                            </svg> Daily Goals</h1>
+
+                        <div class="goals-data">
+                            <div class="daily-goals-list">
+                                <!-- <div class="daily-goal">
+                                    <input type="checkbox" name="" id="">
+                                    <div class="goal-title">
+                                        Study for 2 hours
+                                    </div>
+                                </div> -->
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-text">
+                                    1 of 3 completed
+                                </div>
+                                <div>
+                                    <div class="progress-bar-div">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="motivation content-card">
+                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-quote preview-icon">
+                                <path
+                                    d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+                                <path
+                                    d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+                            </svg> Motivation</h1>
+                        <div class="daily-quote">
+                            <div class="quote">Loading Quote...</div>
+                            <br>
+                            <div class="quote-author"></div>
+                        </div>
+                    </div>
+                    <div class="weather-card content-card">
+                        <h1> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-cloud preview-icon">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+                            </svg> Weather</h1>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <div class="weather-location">Lucknow</div>
+
+                                <div class="weather-temp"> 24 <sup>o</sup>C </div>
+
+                                <div class="weather-condition">
+                                    Partly Cloudy
+                                </div>
+                            </div>
+                            <div class="weather-icon">
+                                <img class="weather-image" src="./assets/weather-icon.png" width="100px" alt="">
+                            </div>
+                        </div>
+
+                        <div class="wind-and-humidity">
+                            <div class="humidity-details">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-droplets preview-icon">
+                                    <path
+                                        d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
+                                    <path
+                                        d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+                                </svg>
+                                <div class="weather-data">
+                                    humidity
+                                    <br>
+                                    <div class="humidity">
+                                        68%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wind-details">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-wind preview-icon">
+                                    <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+                                    <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+                                    <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+                                </svg>
+                                <div class="weather-data">
+                                    wind
+                                    <br>
+                                    <div class="wind">
+                                        12 km/h
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="todo-tab section-tab hidden">
+                    <div class="tab-heading">
+                        <h1 class="tab-left-heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-circle-check preview-icon">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="m16 9-5.5 5.5L8 12" />
+                            </svg> Todo List
+                        </h1>
+                        <div class="tab-right-heading">
+                        </div>
+                    </div>
+
+                    <div class="task-input">
+                        <input class="task-text-input" type="text" placeholder="Add a new task...">
+                        <button class="add-task">
+                            Add
+                        </button>
+                    </div>
+
+                    <div class="task-list">
+                        <!-- Tasks will appear here -->
+                    </div>
+                </div>
+
+
+                <div class="planner-tab section-tab hidden">
+
+                    <div class="planner-task-input">
+                        <div class="time-input">
+                            <i class="fa-regular fa-clock"></i>
+                            <select name="" id="">
+                                <option value="06:00 AM">06:00 AM</option>
+                                <option value="07:00 AM">07:00 AM</option>
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                                <option value="08:00 PM">08:00 PM</option>
+                                <option value="09:00 PM">09:00 PM</option>
+                                <option value="10:00 PM">10:00 PM</option>
+                                <option value="11:00 PM">11:00 PM</option>
+                                <option value="12:00 AM">12:00 AM</option>
+
+                            </select>
+                        </div>
+                        <div class="planner-activity">
+                            <i class="fa-solid fa-pencil"></i>
+                            <input type="text" name="" id="" placeholder="Enter your activity...">
+                        </div>
+                        <div class="add-activity">
+                            <button class="add-activity-btn">
+                                + Add Activity
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-heading">
+                        <h1 class="tab-left-heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon">
+                                <path d="M8 2v3" />
+                                <path d="M16 2v3" />
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18" />
+                                <path d="M8 13h.01" />
+                                <path d="M12 13h.01" />
+                                <path d="M16 13h.01" />
+                                <path d="M8 17h.01" />
+                                <path d="M12 17h.01" />
+                                <path d="M16 17h.01" />
+                            </svg> Today's Schedule
+                        </h1>
+                        <div class="activities">
+                            <div>
+                                3 Activities
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="planner-tasks">
+                        <!-- Daily Plans appear here -->
+                    </div>
+
+
+                </div>
+
+                <div class="pomodoro-tab section-tab hidden">
+                    <div class="tab-heading">
+                        <h1 class="tab-left-heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-alarm-clock preview-icon">
+                                <circle cx="12" cy="13" r="8" />
+                                <path d="M12 9v4l2 2" />
+                                <path d="M5 3 2 6" />
+                                <path d="m22 6-3-3" />
+                                <path d="M6.38 18.7 4 21" />
+                                <path d="M17.64 18.67 20 21" />
+                            </svg> Pomodoro Timer
+                        </h1>
+                        <div></div>
+                    </div>
+
+                    <div class="pomodoro-timer-and-controls">
+                        <div class="pomodoro-timer">
+                            <div class="outer-circle">
+                                <div class="inner-circle">
+                                    <h1 class="timer-value">25 : 00</h1>
+                                    <p class="timer-text">Focus Session</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="start-btn">
+                                <i class="fa-solid fa-play"></i> Start
+                            </button>
+                            <button class="reset-btn">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Reset
+                            </button>
+                        </div>
+
+                    </div>
+                    <div class="timer-options">
+                        <button data-time="25 min" class="timer-option option-1 active-tab">Focus (25 min)</button>
+                        <button data-time="5 min" class="timer-option option-2">Short Break (5 min)</button>
+                        <button data-time="15 min" class="timer-option option-3">Long Break (15 min)</button>
+                    </div>
+                </div>
+
+                <div class="goals-tab section-tab hidden">
+                    <div class="tab-heading">
+                        <h1 class="tab-left-heading">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-goal preview-icon">
+                                <path d="M12 13V2l8 4-8 4" />
+                                <path d="M20.561 10.222a9 9 0 1 1-12.55-5.29" />
+                                <path d="M8.002 9.997a5 5 0 1 0 8.9 2.02" />
+                            </svg> Daily Goals
+                        </h1>
+                        <div class="tab-middle-input">
+                            <div>
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <input type="text" placeholder="Enter your Goal...">
+                            </div>
+                        </div>
+                        <div class="tab-right-heading">
+
+                            <div class="goal-status">
+                                <p class="progress-bar-text">No goals added</p>
+                                <div>
+                                    <div class="progress-bar">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="goal-status">
+                                <button>
+                                    + Add Goal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="daily-goals-list">
+                            <!-- Goals will appear here -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+<script src="script.js"></script>
+
+</html>
