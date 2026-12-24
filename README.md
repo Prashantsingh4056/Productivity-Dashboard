@@ -63,6 +63,7 @@ The application provides a clean and user-friendly interface with useful product
 | Local Storage | Saving user preferences and application data |
 | WeatherAPI | Fetching weather information |
 | Font Awesome | Icons |
+| Lucide React | Icons |
 
 ## 📂 Project Structure
 
@@ -71,21 +72,17 @@ Productivity-Dashboard/
 │
 ├── index.html
 │
-├── css/
-│   └── style.css
+│── style.css
 │
-├── js/
-│   └── script.js
+├
+│── script.js
 │
 ├── assets/
-│   ├── images/
-│   └── icons/
+│   └── backgrounds/
 │
-├── .gitignore
 └── README.md
 ```
 
-*Adjust the folder structure above to match your actual project.*
 
 ## 🚀 Getting Started
 
@@ -124,8 +121,6 @@ To configure weather functionality:
 2. Create an account.
 3. Generate your API key.
 4. Configure the API key in your weather integration.
-
-**Security note:** This is a frontend-only application. An API key used directly in browser-side JavaScript cannot be kept secret. Avoid committing your actual API key to a public repository. For production use, consider a backend or a weather service that does not require a private key.
 
 ## 💾 Data Storage
 
