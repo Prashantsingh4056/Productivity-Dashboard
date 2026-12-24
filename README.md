@@ -91,7 +91,7 @@ Follow these steps to run the application locally.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone "https://github.com/Prashantsingh4056/Productivity-Dashboard.git"
 ```
 
 ### 2. Open the project
